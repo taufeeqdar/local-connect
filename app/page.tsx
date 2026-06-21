@@ -6,9 +6,9 @@ import Link from "next/link"
 
 export default function Home() {
   const [businesses, setBusinesses] = useState<any[]>([])
-  const [category, setCategory] = useState(null)
+  const [category, setCategory] = useState<string | null>(null)
   const [searchtext, setSearchtext] = useState("")
-  const [hoveredCard, setHoveredCard] = useState(null)
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
