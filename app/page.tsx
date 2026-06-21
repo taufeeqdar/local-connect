@@ -5,7 +5,7 @@ import { collection, getDocs } from "firebase/firestore"
 import Link from "next/link"
 
 export default function Home() {
-  const [businesses, setBusinesses] = useState([])
+  const [businesses, setBusinesses] = useState<any[]>([])
   const [category, setCategory] = useState(null)
   const [searchtext, setSearchtext] = useState("")
   const [hoveredCard, setHoveredCard] = useState(null)
@@ -408,6 +408,6 @@ export default function Home() {
     </main>
   )
 }
-    
-  
+
+
 
