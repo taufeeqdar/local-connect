@@ -25,8 +25,30 @@ export default function Home() {
     ? businesses
     : businesses.filter((business) =>
         (business.category === category || category === null) &&
-        business.name.toLowerCase().includes(searchtext.toLowerCase())
+        (
+          business.name.toLowerCase().includes(searchtext.toLowerCase()) ||
+          (business.category || "").toLowerCase().includes(searchtext.toLowerCase())
+        )
       )
+      const PRIORITY_CATEGORIES = [
+  "Cafe & Restaurant",
+  "Hostels",
+  "Snacks & Refreshments",
+  "Printing and Stationary",
+  "Grocery"
+]
+const CATEGORY_ICONS: Record<string, string> = {
+  "Cafe & Restaurant": "☕",
+  "Hostels": "🏠",
+  "Snacks & Refreshments": "🍿",
+  "Printing and Stationary": "🖨️",
+  "Grocery": "🛒"
+}
+
+const categories = Array.from(new Set(businesses.map((b) => b.category).filter(Boolean)))
+
+const visibleCategories = PRIORITY_CATEGORIES.filter((cat) => categories.includes(cat))
+const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(cat)).sort()
 
   return (
     <main style={{
@@ -102,7 +124,7 @@ export default function Home() {
           color: "#c7d2fe", fontSize: "17px", margin: "0 0 40px 0",
           maxWidth: "480px", marginLeft: "auto", marginRight: "auto", lineHeight: "1.6"
         }}>
-          From bakeries to mechanics — everything near SSM College, in one place.
+          Your one-stop guide to everything near SSM College.
         </p>
 
         <div style={{ maxWidth: "600px", margin: "0 auto", position: "relative" }}>
@@ -150,45 +172,99 @@ export default function Home() {
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "40px 24px" }}>
 
         {/* Category Pills */}
-        <div style={{ display: "flex", gap: "10px", marginBottom: "32px", flexWrap: "wrap" }}>
-          {["Bakery", "Mechanic", "Salon", "Kandur", "Cafe", "Xerox", "Hostels", "Pharmacy", "Clothing", "Grocery"].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setCategory(cat === category ? null : cat)}
-              style={{
-                padding: "10px 18px",
-                borderRadius: "999px",
-                fontWeight: "500",
-                border: "2px solid #4f46e5",
-                backgroundColor: category === cat ? "#4f46e5" : "white",
-                color: category === cat ? "white" : "#374151",
-                cursor: "pointer",
-                fontFamily: "inherit",
-                fontSize: "14px",
-                transition: "all 0.2s",
-                boxShadow: category === cat ? "0 4px 12px rgba(79,70,229,0.35)" : "none"
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-          <button
-            onClick={() => setCategory(null)}
-            style={{
-              padding: "10px 18px",
-              borderRadius: "999px",
-              fontWeight: "500",
-              border: "2px solid #4f46e5",
-              backgroundColor: "white",
-              color: "#4f46e5",
-              cursor: "pointer",
-              fontFamily: "inherit",
-              fontSize: "14px"
-            }}
-          >
-            Clear
-          </button>
-        </div>
+<div style={{
+  display: "flex",
+  gap: "8px",
+  marginBottom: "32px",
+  flexWrap: "nowrap",
+  overflowX: "auto",
+  paddingBottom: "4px",
+  alignItems: "center"
+}}>
+  {visibleCategories.map((cat) => (
+    <button
+      key={cat}
+      onClick={() => setCategory(cat === category ? null : cat)}
+      style={{
+        padding: "9px 18px",
+        borderRadius: "999px",
+        fontWeight: "500",
+        fontSize: "13.5px",
+        border: category === cat ? "1.5px solid #4f46e5" : "1.5px solid #c7d2fe",
+        backgroundColor: category === cat ? "#4f46e5" : "#eef2ff",
+        color: category === cat ? "white" : "#4338ca",
+        cursor: "pointer",
+        fontFamily: "inherit",
+        whiteSpace: "nowrap",
+        flexShrink: 0,
+        transition: "all 0.2s ease",
+        boxShadow: category === cat ? "0 4px 14px rgba(79,70,229,0.3)" : "0 1px 3px rgba(0,0,0,0.04)"
+      }}
+    >
+      {CATEGORY_ICONS[cat] || "🏷️"} {cat}
+    </button>
+  ))}
+
+  {moreCategories.length > 0 && (
+    <select
+      value={moreCategories.includes(category || "") ? category || "" : ""}
+      onChange={(event) => setCategory(event.target.value || null)}
+      style={{
+  padding: "9px 16px",
+  borderRadius: "999px",
+  fontWeight: "500",
+  fontSize: "13.5px",
+  border: moreCategories.includes(category || "") ? "1.5px solid #4f46e5" : "1.5px dashed #a5b4fc",
+  backgroundColor: moreCategories.includes(category || "") ? "#4f46e5" : "transparent",
+  color: moreCategories.includes(category || "") ? "white" : "#4338ca",
+  cursor: "pointer",
+  fontFamily: "inherit",
+  outline: "none",
+  flexShrink: 0
+}}
+    >
+      <option value="">More categories</option>
+      {moreCategories.map((cat) => (
+        <option key={cat} value={cat}>{cat}</option>
+      ))}
+    </select>
+  )}
+
+  {category && (
+  <button
+    onClick={() => setCategory(null)}
+    title="Clear filter"
+    style={{
+      width: "34px",
+      height: "34px",
+      borderRadius: "50%",
+      border: "1.5px solid #e5e7eb",
+      backgroundColor: "white",
+      color: "#6b7280",
+      cursor: "pointer",
+      fontFamily: "inherit",
+      fontSize: "15px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      flexShrink: 0,
+      transition: "all 0.2s ease"
+    }}
+    onMouseEnter={(e) => {
+      e.currentTarget.style.backgroundColor = "#fef2f2"
+      e.currentTarget.style.borderColor = "#fca5a5"
+      e.currentTarget.style.color = "#dc2626"
+    }}
+    onMouseLeave={(e) => {
+      e.currentTarget.style.backgroundColor = "white"
+      e.currentTarget.style.borderColor = "#e5e7eb"
+      e.currentTarget.style.color = "#6b7280"
+    }}
+  >
+    ✕
+  </button>
+)}
+</div>
 
         {/* Results count — only show when not loading */}
         {!loading && (
@@ -316,9 +392,10 @@ export default function Home() {
                       )}
                     </div>
                     <p style={{ margin: "0", lineHeight: "1.6", color: "#374151", fontSize: "13px" }}>📍 {business.location}</p>
-                    <p style={{ margin: "0", lineHeight: "1.6", color: "#374151", fontSize: "13px" }}>💰 {business.price || "—"}</p>
-                    <p style={{ margin: "0", lineHeight: "1.6", color: "#6b7280", fontSize: "13px" }}>🏡 {business.category}</p>
+                    <p style={{ margin: "0", lineHeight: "1.6", color: "#374151", fontSize: "13px" }}>🏡 {business.category}</p>
+                    <p style={{ margin: "0", lineHeight: "1.6", color: "#374151", fontSize: "13px" }}>📞 {business.contact || "—"}</p>
                     <p style={{ margin: "0", lineHeight: "1.6", color: "#6b7280", fontSize: "13px" }}>⏰ {business.timing || "—"}</p>
+ 
                   </div>
                 </div>
               </Link>
@@ -389,20 +466,27 @@ export default function Home() {
         }} />
 
         <p style={{
-          color: "#c7d2fe",
-          fontSize: "14px",
-          fontWeight: "600",
-          margin: "0 0 6px 0"
-        }}>
-          Built by Michael, Jack & Peter
-        </p>
-        <p style={{
-          color: "#6b7280",
-          fontSize: "13px",
-          margin: 0
-        }}>
-          SSM College of Engineering · 2026
-        </p>
+  color: "#c7d2fe",
+  fontSize: "14px",
+  fontWeight: "600",
+  margin: "0 0 6px 0"
+}}>
+  Built by Taufeeq, Affan & Ahsan
+</p>
+<p style={{
+  color: "#6b7280",
+  fontSize: "13px",
+  margin: "0 0 6px 0"
+}}>
+  Batch 2022
+</p>
+<p style={{
+  color: "#6b7280",
+  fontSize: "13px",
+  margin: 0
+}}>
+  SSM College of Engineering · 2026
+</p>
       </footer>
 
     </main>

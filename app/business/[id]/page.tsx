@@ -17,6 +17,22 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
   const heroPhoto = photos[0] || null
   const thumbPhotos = photos.slice(1)
 
+  // ── College coordinates (fixed starting point) ──
+  const COLLEGE_LAT = 34.155454899999995 
+  const COLLEGE_LNG = 74.64790959999999
+
+  // ── Business coordinates from Firebase ──
+  const businessLat: number | null = data.lat ?? null
+  const businessLng: number | null = data.lng ?? null
+
+  // ── Build URLs only if coordinates exist ──
+  const mapEmbedUrl = businessLat && businessLng
+    ? `https://www.google.com/maps?q=${businessLat},${businessLng}&output=embed`
+    : null
+
+  const directionsUrl = businessLat && businessLng
+  ? `https://www.google.com/maps/dir/SSM+College+of+Engineering,+Parihaspora,+Pattan,+Jammu+and+Kashmir+193121/${businessLat},${businessLng}`
+  : null
   return (
     <main style={{
       minHeight: "100vh",
@@ -62,7 +78,6 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
         {/* ── Photo Gallery ── */}
         {heroPhoto && (
           <div style={{ marginBottom: "28px", borderRadius: "20px", overflow: "hidden", boxShadow: "0 8px 32px rgba(0,0,0,0.12)" }}>
-            {/* Hero photo */}
             <a href={heroPhoto} target="_blank" rel="noopener noreferrer">
               <img
                 src={heroPhoto}
@@ -77,14 +92,8 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
                 }}
               />
             </a>
-
-            {/* Thumbnail row */}
             {thumbPhotos.length > 0 && (
-              <div style={{
-                display: "flex",
-                gap: "0",
-                borderTop: "3px solid #f8fafc"
-              }}>
+              <div style={{ display: "flex", gap: "0", borderTop: "3px solid #f8fafc" }}>
                 {thumbPhotos.map((url: string, index: number) => (
                   <a key={index} href={url} target="_blank" rel="noopener noreferrer"
                     style={{ flex: 1, maxWidth: "200px", overflow: "hidden" }}>
@@ -118,16 +127,8 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
           boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
           borderTop: "5px solid #4f46e5"
         }}>
-
-          {/* Name + Verified */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "24px" }}>
-            <h2 style={{
-              margin: 0,
-              color: "#1e1b4b",
-              fontSize: "32px",
-              fontWeight: "700",
-              lineHeight: "1.2"
-            }}>
+            <h2 style={{ margin: 0, color: "#1e1b4b", fontSize: "32px", fontWeight: "700", lineHeight: "1.2" }}>
               {data.name}
             </h2>
             {data.verified && (
@@ -145,7 +146,6 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
             )}
           </div>
 
-          {/* Category + Timing chips */}
           <div style={{ display: "flex", gap: "10px", marginBottom: "28px", flexWrap: "wrap" }}>
             {data.category && (
               <span style={{
@@ -169,10 +169,8 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
             )}
           </div>
 
-          {/* Divider */}
           <div style={{ height: "1px", backgroundColor: "#f1f5f9", marginBottom: "28px" }} />
 
-          {/* Info rows */}
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             {data.location && (
               <div style={{ display: "flex", alignItems: "flex-start", gap: "14px" }}>
@@ -203,7 +201,6 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
             )}
           </div>
 
-          {/* Description */}
           {data.description && (
             <>
               <div style={{ height: "1px", backgroundColor: "#f1f5f9", margin: "28px 0" }} />
@@ -215,6 +212,86 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
           )}
         </div>
 
+        {/* ── Location Card ── */}
+        {mapEmbedUrl && directionsUrl && (
+          <div style={{
+            backgroundColor: "white",
+            borderRadius: "20px",
+            padding: "36px",
+            marginBottom: "28px",
+            boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
+            borderTop: "5px solid #4f46e5"
+          }}>
+
+            {/* Card heading */}
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "20px" }}>
+              <span style={{ fontSize: "22px" }}>🗺️</span>
+              <h3 style={{ margin: 0, color: "#1e1b4b", fontSize: "20px", fontWeight: "700" }}>
+                How to Get Here
+              </h3>
+            </div>
+
+            {/* Starting point label */}
+            <div style={{
+              backgroundColor: "#ede9fe",
+              borderRadius: "12px",
+              padding: "12px 16px",
+              marginBottom: "16px",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px"
+            }}>
+              <span style={{ fontSize: "16px" }}>🎓</span>
+              <p style={{ margin: 0, fontSize: "13px", color: "#4f46e5", fontWeight: "600" }}>
+                Directions start from: SSM College of Engineering
+              </p>
+            </div>
+
+            {/* Embedded map */}
+            <div style={{
+              borderRadius: "14px",
+              overflow: "hidden",
+              marginBottom: "20px",
+              border: "2px solid #e0e7ff"
+            }}>
+              <iframe
+                src={mapEmbedUrl}
+                width="100%"
+                height="300"
+                style={{ border: "none", display: "block" }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+
+            {/* Directions button */}
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "10px",
+                backgroundColor: "#4f46e5",
+                color: "white",
+                padding: "14px 24px",
+                borderRadius: "12px",
+                fontWeight: "700",
+                fontSize: "15px",
+                textDecoration: "none",
+                width: "100%",
+                boxSizing: "border-box" as const
+              }}
+            >
+              🧭 Get Directions from SSM College
+            </a>
+
+          </div>
+        )}
+
         {/* ── Reviews Section ── */}
         <div style={{
           backgroundColor: "white",
@@ -224,9 +301,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
           boxShadow: "0 4px 20px rgba(0,0,0,0.08)"
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "24px" }}>
-            <h3 style={{ margin: 0, color: "#1e1b4b", fontSize: "20px", fontWeight: "700" }}>
-              Reviews
-            </h3>
+            <h3 style={{ margin: 0, color: "#1e1b4b", fontSize: "20px", fontWeight: "700" }}>Reviews</h3>
             <span style={{
               backgroundColor: "#ede9fe",
               color: "#4f46e5",
@@ -260,7 +335,6 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
         </div>
 
         {/* ── Leave a Review ── */}
-       {/* ── Leave a Review ── */}
         <div style={{
           backgroundColor: "white",
           borderRadius: "20px",
@@ -297,8 +371,6 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
     </main>
   )
 }
-
-
 
     
 
