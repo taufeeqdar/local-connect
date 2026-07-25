@@ -57,9 +57,36 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
       fontFamily: "system-ui, sans-serif",
       padding: "0"
     }}>
+      
+      {/* ── Responsive styles (mobile only) ── */}
+
+      <style>{`
+        @media (max-width: 640px) {
+          .header-bar {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 12px !important;
+            padding: 16px 20px !important;
+          }
+          .hero-section {
+            padding: 40px 20px 60px !important;
+          }
+          .hero-heading {
+            font-size: 28px !important;
+          }
+          .hero-stats {
+            gap: 24px !important;
+            flex-wrap: wrap !important;
+          }
+          .business-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
+
 
       {/* ── Header ── */}
-      <div style={{
+      <div className="header-bar" style={{
         backgroundColor: "#1e1b4b",
         boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
         padding: "24px 40px",
@@ -90,7 +117,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
       </div>
 
       {/* ── Hero Section ── */}
-      <div style={{
+      <div className="hero-section" style={{
         backgroundColor: "#1e1b4b",
         padding: "60px 40px 80px",
         textAlign: "center",
@@ -114,7 +141,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
         }}>
           Your Neighbourhood, Connected
         </p>
-        <h2 style={{
+        <h2 className="hero-heading" style={{
           color: "#f5e6d0", fontSize: "42px", fontWeight: "700",
           margin: "0 0 16px 0", lineHeight: "1.2"
         }}>
@@ -150,7 +177,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
           />
         </div>
 
-        <div style={{ display: "flex", justifyContent: "center", gap: "48px", marginTop: "40px" }}>
+        <div className="hero-stats" style={{ display: "flex", justifyContent: "center", gap: "48px", marginTop: "40px" }}>
           {[
             { number: "40+", label: "Businesses Listed" },
             { number: "10+", label: "Categories" },
@@ -291,7 +318,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
               }
             `}</style>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }}>
+            <div className="business-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }}>
               {[...Array(6)].map((_, i) => (
                 <div key={i} style={{
                   backgroundColor: "white",
@@ -319,7 +346,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
 
         {/* ── Business Cards Grid ── */}
         {!loading && (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }}>
+          <div className="business-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px" }}>
             {filteredBusinesses.map((business) => (
               <Link
                 key={business.id}
