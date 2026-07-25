@@ -40,9 +40,32 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
       fontFamily: "system-ui, sans-serif",
       padding: "0"
     }}>
+      {/* ── Responsive styles (mobile only) ── */}
+      <style>{`
+        @media (max-width: 640px) {
+          .header-bar {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 12px !important;
+            padding: 16px 20px !important;
+          }
+          .detail-hero-photo {
+            height: 220px !important;
+          }
+          .detail-title {
+            font-size: 24px !important;
+          }
+          .detail-card {
+            padding: 20px !important;
+          }
+          .thumb-row {
+            overflow-x: auto !important;
+          }
+        }
+      `}</style>
 
       {/* ── Header ── */}
-      <div style={{
+      <div className="header-bar" style={{
         backgroundColor: "#1e1b4b",
         padding: "24px 40px",
         display: "flex",
@@ -82,7 +105,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
               <img
                 src={heroPhoto}
                 alt={data.name}
-                style={{
+                className="detail-hero-photo" style={{
                   width: "100%",
                   height: "360px",
                   objectFit: "cover",
@@ -93,7 +116,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
               />
             </a>
             {thumbPhotos.length > 0 && (
-              <div style={{ display: "flex", gap: "0", borderTop: "3px solid #f8fafc" }}>
+              <div className="thumb-row" style={{ display: "flex", gap: "0", borderTop: "3px solid #f8fafc" }}>
                 {thumbPhotos.map((url: string, index: number) => (
                   <a key={index} href={url} target="_blank" rel="noopener noreferrer"
                     style={{ flex: 1, maxWidth: "200px", overflow: "hidden" }}>
@@ -119,7 +142,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
         )}
 
         {/* ── Business Info Card ── */}
-        <div style={{
+        <div className="detail-card" style={{
           backgroundColor: "white",
           borderRadius: "20px",
           padding: "36px",
@@ -128,7 +151,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
           borderTop: "5px solid #4f46e5"
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "24px" }}>
-            <h2 style={{ margin: 0, color: "#1e1b4b", fontSize: "32px", fontWeight: "700", lineHeight: "1.2" }}>
+            <h2 className="detail-title" style={{ margin: 0, color: "#1e1b4b", fontSize: "32px", fontWeight: "700", lineHeight: "1.2" }}>
               {data.name}
             </h2>
             {data.verified && (
@@ -214,7 +237,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
 
         {/* ── Location Card ── */}
         {mapEmbedUrl && directionsUrl && (
-          <div style={{
+          <div className="detail-card" style={{
             backgroundColor: "white",
             borderRadius: "20px",
             padding: "36px",
@@ -293,7 +316,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
         )}
 
         {/* ── Reviews Section ── */}
-        <div style={{
+        <div className="detail-card" style={{
           backgroundColor: "white",
           borderRadius: "20px",
           padding: "36px",
@@ -335,7 +358,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
         </div>
 
         {/* ── Leave a Review ── */}
-        <div style={{
+        <div className="detail-card" style={{
           backgroundColor: "white",
           borderRadius: "20px",
           padding: "36px",

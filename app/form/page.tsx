@@ -83,8 +83,23 @@ export default function FormPage() {
   if (submitted) {
     return (
       <main style={{ minHeight: "100vh", backgroundColor: "#f8fafc", fontFamily: "system-ui, sans-serif" }}>
+        
+        {/* ── Responsive styles (mobile only) ── */}
+      <style>{`
+        @media (max-width: 640px) {
+          .header-bar {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 12px !important;
+            padding: 16px 20px !important;
+          }
+          .form-card {
+            padding: 20px !important;
+          }
+        }
+      `}</style>
 
-        <div style={{
+        <div className="header-bar" style={{
           backgroundColor: "#1e1b4b",
           padding: "24px 40px",
           display: "flex",
@@ -115,7 +130,7 @@ export default function FormPage() {
         </div>
 
         <div style={{ maxWidth: "680px", margin: "0 auto", padding: "60px 24px" }}>
-          <div style={{
+          <div className="form-card" style={{
             backgroundColor: "white",
             borderRadius: "20px",
             padding: "48px 40px",
@@ -182,9 +197,22 @@ export default function FormPage() {
   // ── Form Page ──
   return (
     <main style={{ minHeight: "100vh", backgroundColor: "#f8fafc", fontFamily: "system-ui, sans-serif" }}>
+      <style>{`
+    @media (max-width: 640px) {
+      .header-bar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        padding: 16px 20px !important;
+      }
+      .form-card {
+        padding: 20px !important;
+      }
+    }
+  `}</style>
 
       {/* Header */}
-      <div style={{
+      <div className="header-bar" style={{
         backgroundColor: "#1e1b4b",
         padding: "24px 40px",
         display: "flex",
@@ -227,7 +255,7 @@ export default function FormPage() {
         </div>
 
         {/* Form card */}
-        <div style={{
+        <div className="form-card" style={{
           backgroundColor: "white",
           borderRadius: "20px",
           padding: "36px",
