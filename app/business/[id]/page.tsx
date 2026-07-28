@@ -5,12 +5,13 @@ import Link from "next/link"
 
 export default async function BusinessPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const docRef = doc(db, "Business-01", id)
+  const decodedId = decodeURIComponent(id)
+  const docRef = doc(db, "Business-01", decodedId)
   const snapshot = await getDoc(docRef)
   const data = snapshot.data()
   if (!data) return <div>Business not found</div>
 
-  const reviewsSnapshot = await getDocs(collection(db, "Business-01", id, "reviews"))
+  const reviewsSnapshot = await getDocs(collection(db, "Business-01", decodedId, "reviews"))
   const reviews = reviewsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
 
   const photos: string[] = Array.isArray(data.photoUrls) ? data.photoUrls : []

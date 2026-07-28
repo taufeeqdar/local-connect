@@ -350,7 +350,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
             {filteredBusinesses.map((business) => (
               <Link
                 key={business.id}
-                href={"/business/" + business.id}
+                href={"/business/" + encodeURIComponent(business.id)}
                 style={{ textDecoration: "none", display: "flex", height: "100%" }}
               >
                 <div
