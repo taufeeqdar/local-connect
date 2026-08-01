@@ -2,15 +2,18 @@ import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 
 export function proxy(request: NextRequest) {
-  const url = request.nextUrl.clone()
+  const hostname = request.headers.get("host") || ""
 
-  // Avoid rewriting paths that are already under /hanan
-  if (url.pathname.startsWith("/hanan")) {
-    return NextResponse.next()
+  // Only rewrite for the hanan-connect deployment
+  if (hostname.includes("local-connect-jawahar-nagar")) {
+    const url = request.nextUrl.clone()
+    if (!url.pathname.startsWith("/hanan")) {
+      url.pathname = `/hanan${url.pathname === "/" ? "" : url.pathname}`
+      return NextResponse.rewrite(url)
+    }
   }
 
-  url.pathname = `/hanan${url.pathname === "/" ? "" : url.pathname}`
-  return NextResponse.rewrite(url)
+  return NextResponse.next()
 }
 
 export const config = {
