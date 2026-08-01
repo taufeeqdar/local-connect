@@ -3,14 +3,14 @@ import { useState } from "react"
 import { db } from "../app/firebase"
 import { collection, addDoc } from "firebase/firestore"
 
-export default function ReviewForm({ id }: { id: string }) {
+export default function ReviewForm({ id, collectionName = "Business-01" }: { id: string, collectionName?: string }) {
   const [review, setReview] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const [errorMessage, setErrorMessage] = useState("")
 
   const handleSubmit = async () => {
     if (review !== "") {
-      await addDoc(collection(db, "Business-01", id, "reviews"), { text: review })
+      await addDoc(collection(db, collectionName, id, "reviews"), { text: review })
       setSubmitted(true)
       setErrorMessage("")
     } else {
