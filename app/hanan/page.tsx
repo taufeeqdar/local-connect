@@ -498,7 +498,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
   fontWeight: "600",
   margin: "0 0 6px 0"
 }}>
-  Built by Taufeeq, Affan & Ahsan
+  Built by Hanan Bashir
 </p>
 <p style={{
   color: "#6b7280",
@@ -512,7 +512,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
   fontSize: "13px",
   margin: 0
 }}>
-  SSM College of Engineering · 2026
+  Amar Singh College Srinagar · 2026
 </p>
       </footer>
 
@@ -520,5 +520,5 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
   )
 }
 
-
+// test push
 
