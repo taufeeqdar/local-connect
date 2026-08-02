@@ -155,7 +155,6 @@ export default function FormPage() {
                 { label: "Category", value: formData.category },
                 { label: "Location", value: formData.location },
                 { label: "Contact", value: formData.contact },
-                { label: "Price Range", value: formData.price },
                 { label: "Timing", value: formData.timing },
                 { label: "Description", value: formData.description },
               ].filter(item => item.value !== "").map((item, index, arr) => (
