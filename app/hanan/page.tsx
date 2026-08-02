@@ -31,18 +31,18 @@ export default function Home() {
         )
       )
       const PRIORITY_CATEGORIES = [
+  "Healthcare",     
   "Cafe & Restaurant",
-  "Hostels",
-  "Snacks & Refreshments",
+  "Fashion & Personal Care",
   "Printing and Stationary",
-  "Grocery"
+  "Salon"
 ]
 const CATEGORY_ICONS: Record<string, string> = {
+  "Healthcare": "🏥",
   "Cafe & Restaurant": "☕",
-  "Hostels": "🏠",
-  "Snacks & Refreshments": "🍿",
+  "Fashion & Personal Care": "🛍️",
   "Printing and Stationary": "🖨️",
-  "Grocery": "🛒"
+  "Salon": "💇"
 }
 
 const categories = Array.from(new Set(businesses.map((b) => b.category).filter(Boolean)))
@@ -151,7 +151,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
           color: "#c7d2fe", fontSize: "17px", margin: "0 0 40px 0",
           maxWidth: "480px", marginLeft: "auto", marginRight: "auto", lineHeight: "1.6"
         }}>
-          Your one-stop guide to everything near SSM College.
+          Your one-stop guide to everything Jawahar Nagar.
         </p>
 
         <div style={{ maxWidth: "600px", margin: "0 auto", position: "relative" }}>
@@ -179,7 +179,7 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
 
         <div className="hero-stats" style={{ display: "flex", justifyContent: "center", gap: "48px", marginTop: "40px" }}>
           {[
-            { number: "40+", label: "Businesses Listed" },
+            { number: "20+", label: "Businesses Listed" },
             { number: "10+", label: "Categories" },
             { number: "Free", label: "To List & Browse" }
           ].map((stat) => (
@@ -520,5 +520,5 @@ const moreCategories = categories.filter((cat) => !PRIORITY_CATEGORIES.includes(
   )
 }
 
-// test push
+
 

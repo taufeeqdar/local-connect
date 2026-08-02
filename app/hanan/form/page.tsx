@@ -11,7 +11,6 @@ export default function FormPage() {
     name: "",
     category: "",
     location: "",
-    price: "",
     contact: "",
     timing: "",
     description: "",
@@ -51,9 +50,8 @@ export default function FormPage() {
   const fields = [
     { label: "Business Name", key: "name", required: true, placeholder: "e.g. Shalimar Bakers" },
     { label: "Category", key: "category", required: true, placeholder: "e.g. Bakery, Cafe, Pharmacy" },
-    { label: "Location", key: "location", required: true, placeholder: "e.g. Diver Yakhimanpora, SSM College Road" },
+    { label: "Location", key: "location", required: true, placeholder: "e.g. Amar Singh College Road" },
     { label: "Contact Number", key: "contact", required: true, placeholder: "e.g. 9876543210" },
-    { label: "Price Range", key: "price", required: false, placeholder: "e.g. ₹50 – ₹200" },
     { label: "Timing", key: "timing", required: false, placeholder: "e.g. 09:00 AM – 09:00 PM" },
     { label: "Description", key: "description", required: false, placeholder: "Tell customers what makes your business special..." },
   ]

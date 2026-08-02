@@ -20,8 +20,8 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
   const thumbPhotos = photos.slice(1)
 
   // ── College coordinates (fixed starting point) ──
-  const COLLEGE_LAT = 34.155454899999995 
-  const COLLEGE_LNG = 74.64790959999999
+  const COLLEGE_LAT = 34.0623549 
+  const COLLEGE_LNG = 74.8079111
 
   // ── Business coordinates from Firebase ──
   const businessLat: number | null = data.lat ?? null
@@ -33,7 +33,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
     : null
 
   const directionsUrl = businessLat && businessLng
-  ? `https://www.google.com/maps/dir/SSM+College+of+Engineering,+Parihaspora,+Pattan,+Jammu+and+Kashmir+193121/${businessLat},${businessLng}`
+  ? `https://www.google.com/maps/dir/Amarsingh+College+Main+Gate,+34.0623549,74.8079111/${businessLat},${businessLng}`
   : null
   return (
     <main style={{
@@ -268,7 +268,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
             }}>
               <span style={{ fontSize: "16px" }}>🎓</span>
               <p style={{ margin: 0, fontSize: "13px", color: "#4f46e5", fontWeight: "600" }}>
-                Directions start from: SSM College of Engineering
+                Directions start from: Amar Singh College Jawahar Nagar
               </p>
             </div>
 
@@ -311,7 +311,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ id: s
                 boxSizing: "border-box" as const
               }}
             >
-              🧭 Get Directions from SSM College
+              🧭 Get Directions from Amar Singh College
             </a>
 
           </div>
